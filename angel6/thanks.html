@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>特別致謝｜天公仔囝樂團 改版預覽</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="data.js"></script>
+</head>
+<body>
+<div class="review-bar">官網改版預覽稿・歡迎留言提供意見</div>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="index.html"><img class="brand-logo" alt="天公仔囝樂團 標誌"><span class="brand-name"><b>天公仔囝樂團</b><small>ANGEL-6・陽光天使</small></span></a>
+<nav class="nav" aria-label="主選單">
+<a href="index.html#about">關於我們</a>
+<a href="performances.html">表演經歷</a>
+<a href="thanks.html" aria-current="page">特別致謝</a>
+<a href="index.html#contact">聯絡我們</a>
+</nav>
+<a class="btn btn-white nav-cta" href="index.html">‹ 回首頁</a>
+</div>
+</header>
+
+<section class="page-hero">
+<div class="wrap">
+<span class="eyebrow">SPECIAL THANKS</span>
+<h1>特別致謝・感謝狀牆</h1>
+<p>感謝一路默默扶持的貴人與贊助團體。每一張感謝狀，都是社會給星兒青年的掌聲；部分贊助者選擇不具名，我們同樣銘記在心。點選感謝狀可放大檢視。</p>
+</div>
+</section>
+
+<main class="wrap" style="padding-top:56px;padding-bottom:96px">
+<div id="groups"></div>
+<div class="empty">名單持續建置中，其餘感謝狀將陸續上架。</div>
+</main>
+
+<footer class="site-footer"><div class="wrap"><span>© 2024 天公仔囝ㄐㄧㄢˇ 樂團 | Angel-6 陽光天使</span><a href="index.html">回首頁</a></div></footer>
+
+<dialog id="dlg" aria-label="感謝狀"><img alt=""><div class="dlg-foot"><span class="dlg-name"></span><button type="button" class="btn btn-dark dlg-close" style="font-size:15px">關閉</button></div></dialog>
+<script>
+var order = ['政府單位', '基金會', '企業', '百貨商場', '藝文場域'];
+document.getElementById('groups').innerHTML = order.map(function (g) {
+  var items = CERTS.filter(function (c) { return c.group === g; });
+  return '<section style="margin-bottom:56px"><div class="group-title"><h2>' + g + '</h2><span>' + items.length + ' 張</span></div>' +
+    '<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px">' + items.map(certCard).join('') + '</div></section>';
+}).join('');
+</script>
+</body>
+</html>

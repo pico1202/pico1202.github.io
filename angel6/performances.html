@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>表演經歷｜天公仔囝樂團 改版預覽</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="data.js"></script>
+</head>
+<body>
+<div class="review-bar">官網改版預覽稿・歡迎留言提供意見</div>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="index.html"><img class="brand-logo" alt="天公仔囝樂團 標誌"><span class="brand-name"><b>天公仔囝樂團</b><small>ANGEL-6・陽光天使</small></span></a>
+<nav class="nav" aria-label="主選單">
+<a href="index.html#about">關於我們</a>
+<a href="performances.html" aria-current="page">表演經歷</a>
+<a href="thanks.html">特別致謝</a>
+<a href="index.html#contact">聯絡我們</a>
+</nav>
+<a class="btn btn-white nav-cta" href="index.html">‹ 回首頁</a>
+</div>
+</header>
+
+<section class="page-hero">
+<div class="wrap">
+<span class="eyebrow">PERFORMANCES</span>
+<h1>表演經歷</h1>
+<p>從建國假日藝文特區的街頭，到企業尾牙、公益音樂會，每一場都是團員自立的一步。</p>
+<div class="stats" id="stats"></div>
+</div>
+</section>
+
+<div class="filters"><div class="wrap" id="chips" role="group" aria-label="依類別篩選"></div></div>
+
+<main class="wrap" style="padding-top:40px;padding-bottom:56px" id="list"></main>
+
+<footer class="site-footer"><div class="wrap"><span>© 2024 天公仔囝ㄐㄧㄢˇ 樂團 | Angel-6 陽光天使</span><a href="index.html">回首頁</a></div></footer>
+
+<script>
+var CATS = [S, B, P], TAGC = {}; TAGC[S] = 'tag-s'; TAGC[B] = 'tag-b'; TAGC[P] = 'tag-p';
+var cur = '全部';
+var all = [].concat.apply([], SHOWS.map(function (y) { return y.items; }));
+function count(c) { return c === '全部' ? all.length : all.filter(function (i) { return i[2] === c; }).length; }
+document.getElementById('stats').innerHTML = CATS.map(function (c) { return '<div class="stat"><b>' + count(c) + '</b>' + c + ' 場次</div>'; }).join('');
+function render() {
+  document.getElementById('chips').innerHTML = ['全部'].concat(CATS).map(function (c) {
+    return '<button type="button" class="chip" data-c="' + c + '" aria-pressed="' + (c === cur) + '">' + c + '（' + count(c) + '）</button>';
+  }).join('');
+  document.getElementById('list').innerHTML = SHOWS.map(function (y) {
+    var items = y.items.filter(function (i) { return cur === '全部' || i[2] === cur; });
+    var body = items.length ? items.map(function (i) {
+      return '<div class="row"><time>' + i[0] + '</time><span class="t">' + esc(i[1]) + '</span><span class="tag ' + TAGC[i[2]] + '">' + i[2] + '</span></div>';
+    }).join('') : '<div class="empty">本年度演出資料建置中</div>';
+    return '<section class="year"><div class="year-head"><h2>' + y.year + '</h2><span>' + y.note + '</span></div><div class="year-list">' + body + '</div></section>';
+  }).join('');
+}
+document.getElementById('chips').addEventListener('click', function (e) {
+  var b = e.target.closest('.chip'); if (!b) return; cur = b.dataset.c; render();
+});
+render();
+</script>
+</body>
+</html>
