@@ -287,6 +287,18 @@ function bindLightbox() {
 function lightboxHtml() {
   return '<dialog id="dlg" aria-label="感謝狀"><img alt=""><div class="dlg-foot"><span class="dlg-name"></span><button type="button" class="btn btn-dark dlg-close">關閉</button></div></dialog>';
 }
+// 原官網圖片網址會過期：載入失敗時改顯示「照片待補」
+document.addEventListener('error', function (e) {
+  var t = e.target;
+  if (!t || t.tagName !== 'IMG' || t.dataset.missing) return;
+  t.dataset.missing = '1';
+  var d = document.createElement('div');
+  d.className = 'img-missing';
+  d.textContent = '照片待補';
+  d.setAttribute('role', 'img');
+  d.setAttribute('aria-label', (t.alt || '照片') + '（待補）');
+  t.replaceWith(d);
+}, true);
 document.addEventListener('DOMContentLoaded', function () {
   document.body.insertAdjacentHTML('afterbegin', header());
   document.body.insertAdjacentHTML('beforeend', footer() + lightboxHtml());
