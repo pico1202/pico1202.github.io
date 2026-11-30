@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>捐助公益｜天公仔囝樂團 改版預覽</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="data.js"></script>
+</head>
+<body>
+
+<section class="page-hero">
+<div class="wrap">
+<span class="eyebrow">DONATE</span>
+<h1>捐助公益助人人</h1>
+<p>您的支持，讓陽光天使有更多舞台，也讓樂團持續把演出收益捐給比我們更需要幫助的人。</p>
+<nav class="subnav" aria-label="本頁段落"><a href="#info">捐款資訊</a><a href="#footprints">公益足跡</a></nav>
+</div>
+</section>
+
+<section id="info" class="sec">
+<div class="wrap split" style="align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:16px;flex-basis:420px">
+<span class="eyebrow">HOW TO DONATE</span>
+<h2>贊助及聯絡資訊</h2>
+<table class="info">
+<tr><th>聯絡人</th><td>王士章</td></tr>
+<tr><th>手機</th><td><a href="tel:0988001922">0988-001-922</a></td></tr>
+<tr><th>LINE ID</th><td>johnwang922</td></tr>
+<tr><th>Email</th><td><a href="mailto:w2221167@gmail.com">w2221167@gmail.com</a></td></tr>
+<tr><th>郵局代號</th><td>700（中研院郵局）</td></tr>
+<tr><th>局號／帳號</th><td>0002626／0521235</td></tr>
+<tr><th>戶名</th><td>天公仔囝樂團徐瑞敏</td></tr>
+<tr><th>統一編號</th><td>9321 5168</td></tr>
+<tr><th>立案字號</th><td>臺北市政府文化局 第 2097 號演藝團體</td></tr>
+</table>
+<p class="empty" style="border-style:solid">貼心提醒：匯款後請 Email 提供匯款帳號後 5 碼、捐款人姓名、電話及收據郵寄地址，以便寄送捐款收據。</p>
+</div>
+<div style="flex-basis:420px;display:flex;flex-direction:column;gap:16px">
+<div class="photo"><img id="don-img" alt="捐助天公仔囝樂團"></div>
+<p class="lead">捐贈收據公開透明，詳見 <a href="" id="fb-link" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">Facebook 粉絲頁</a>。</p>
+</div>
+</div>
+</section>
+
+<section id="footprints" class="sec bg-cream">
+<div class="wrap">
+<div class="sec-head"><span class="eyebrow">FOOTPRINTS</span><h2>天公仔囝公益足跡</h2></div>
+<div id="foot-list"></div>
+</div>
+</section>
+
+<script>
+document.getElementById('don-img').src = IMG.don0;
+document.getElementById('fb-link').href = FB;
+var FOOT = [
+  ['2026', [['01.21', '〈藝響天開-III〉北市敬老關懷義演'], ['04.23', '〈藝響天開-III〉北市士林特殊學校院生關懷義演'], ['04.27', '〈藝響天開-III〉北市南海之家長輩關懷義演'], ['06.29', '〈藝響天開-III〉北市愛愛院長輩關懷義演'], ['08.07', '〈藝響天開-III〉北市文山養老院長輩關懷義演']]],
+  ['2025', [['01.10', '〈藝響天開-II〉北市陽明教養院義演，關懷身心障礙院生'], ['04.25', '〈藝響天開-II〉北市佳樺康復之家長輩關懷義演'], ['07.11', '〈藝響天開-II〉桃園寶平長照長輩關懷義演'], ['08.28', '新北市肯康日照長輩關懷義演']]],
+  ['2024', [['04.14', '鶯歌光點美學館街藝（0403 花蓮強震震災場次）｜受款：財團法人震災基金會'], ['04.21', '建國藝文特區街藝（0403 花蓮強震震災場次）｜受款：財團法人震災基金會'], ['06.23', '建國藝文特區街藝（樂行一善）｜受款：台灣關愛之家'], ['07.21', '建國藝文特區街藝（樂行一善）｜受款：台灣關愛之家'], ['08.03', '台灣關愛之家公益慈善音樂會（藝響天開之樂行一善）'], ['08.17', '新莊宏匯廣場街藝部分所得（樂行一善）｜受款：桃園教養院'], ['09.03', '桃園教養院公益慈善音樂會（藝響天開關懷弱勢巡迴）']]],
+  ['2023', [['10.15', '台北建國假日藝文特區街藝，籌募腦麻兒手術及電動輪椅款｜受款：財團法人桃園市私立康福智能發展中心']]]
+];
+document.getElementById('foot-list').innerHTML = FOOT.map(function (y) {
+  return '<section class="year"><div class="year-head"><h2>' + y[0] + '</h2></div><div class="year-list">' + y[1].map(function (r) {
+    return '<div class="row" style="background:#fff"><time>' + y[0] + '.' + r[0] + '</time><span class="t">' + esc(r[1]) + '</span></div>';
+  }).join('') + '</div></section>';
+}).join('');
+</script>
+</body>
+</html>
